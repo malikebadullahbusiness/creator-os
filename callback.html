@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator OS — TikTok Authorization</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#111}
+.box{background:#f5f6f8;border:1px solid #e2e4e8;border-radius:10px;padding:16px;margin:12px 0;word-break:break-all}
+.k{color:#667;font-size:12px;text-transform:uppercase;letter-spacing:.04em}code{font-size:15px}
+button{background:#111;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.ok{color:#0a7d2c}.err{color:#c0261a}h1{font-size:20px}</style></head><body>
+<h1>Creator OS — authorization received</h1>
+<p id="msg">Reading authorization…</p>
+<div class="box"><div class="k">auth_code</div><code id="auth">-</code></div>
+<div class="box"><div class="k">state</div><code id="state">-</code></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('auth').textContent)">Copy auth_code</button>
+<script>
+const q=new URLSearchParams(location.search);
+const auth=q.get('auth_code')||q.get('code')||'', state=q.get('state')||'',
+      err=q.get('error')||q.get('error_description')||'';
+document.getElementById('auth').textContent=auth||'(none)';
+document.getElementById('state').textContent=state||'(none)';
+const m=document.getElementById('msg');
+if(err)m.innerHTML='<span class="err">Error: '+err+'</span>';
+else if(auth){m.innerHTML='<span class="ok">Success — copy the auth_code below into your token-exchange script.</span>';
+  try{localStorage.setItem('tiktok_auth_code',auth)}catch(e){}}
+else m.textContent='No auth_code in the URL. Open this page via the TikTok authorization link.';
+</script></body></html>
